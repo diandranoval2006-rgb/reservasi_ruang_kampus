@@ -1,0 +1,7 @@
+{% macro badge(status) -%}
+{% if status == 'Disetujui' %}<span class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Disetujui</span>
+{% elif status == 'Menunggu' %}<span class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Menunggu</span>
+{% elif status == 'Ditolak' %}<span class="inline-flex items-center px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md" data-design-text-token="label-md">Ditolak</span>
+{% elif status == 'Dibatalkan' %}<span class="inline-flex items-center px-3 py-1 rounded-full bg-neutral-container text-on-neutral-container font-label text-label-md" data-design-text-token="label-md">Dibatalkan</span>
+{% endif %}
+{%- endmacro %}

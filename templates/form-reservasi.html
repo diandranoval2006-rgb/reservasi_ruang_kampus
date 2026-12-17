@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html data-page="form-reservasi" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Form Reservasi — RuangKu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#14B8A6',
+        'primary-soft': '#EEF2FF',
+        'on-primary-soft': '#3730A3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'neutral-container': '#F1F5F9',
+        'on-neutral-container': '#475569',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E0E7FF',
+        'light-on-primary-container': '#312E81',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#818CF8',
+        'dark-on-primary': '#1E1B4B',
+        'dark-primary-container': '#3730A3',
+        'dark-on-primary-container': '#E0E7FF',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#115E59',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-lowest': '#1E293B',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+<div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Sidebar -->
+<aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-gutter-lg">
+<div class="flex flex-col gap-gutter-xl">
+<div class="flex items-center gap-gutter-sm px-2">
+<div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]">meeting_room</span>
+</div>
+<span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">RuangKu</span>
+</div>
+<nav aria-label="Navigasi utama" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+<a class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change" href="{{ url_for('dashboard') }}">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span data-design-text-token="label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change" href="{{ url_for('daftar_ruang') }}">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span data-design-text-token="label-lg">Daftar Ruang</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md bg-primary-soft text-on-primary-soft font-label text-label-lg whitespace-nowrap" href="{{ url_for('riwayat') }}">
+<span class="material-symbols-outlined text-[20px]">event_note</span>
+<span data-design-text-token="label-lg">Reservasi Saya</span>
+</a>
+<a class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span data-design-text-token="label-lg">Profil</span>
+</a>
+</nav>
+</div>
+<div class="hidden lg:block pt-gutter-lg border-t border-light-outline-variant">
+<a class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label text-label-lg transition-colors duration-state-change" href="{{ url_for('logout') }}">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span data-design-text-token="label-lg">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Area -->
+<div class="flex-1 flex flex-col min-w-0">
+<header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg lg:px-page-margin flex items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-sm">
+<a aria-label="Kembali ke Dashboard" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low" href="{{ url_for('dashboard') }}">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</a>
+<h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Form Reservasi</h1>
+</div>
+<div class="flex items-center gap-gutter-md">
+<div class="hidden sm:flex flex-col items-end">
+<span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">{{ user.nama_lengkap }}</span>
+<span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">{{ user.role|capitalize }}</span>
+</div>
+<img alt="Foto profil" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" src="{{ url_for('static', filename='images/avatar-mahasiswa.jpg') }}"/>
+</div>
+</header>
+<main class="flex-1 p-gutter-lg lg:p-page-margin flex items-start justify-center">{% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}<div role="alert" class="flex items-start gap-gutter-sm p-gutter-md rounded-md border {{ 'bg-success-container text-on-success-container border-success/30' if cat == 'success' else 'bg-error-container text-on-error-container border-light-error/30' }}"><span class="text-body-md">{{ msg }}</span></div>{% endfor %}{% endwith %}
+<div class="w-full max-w-2xl bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+<!-- Stepper Header -->
+<div class="flex flex-col gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+<ol class="grid grid-cols-3 gap-gutter-sm">
+<li class="flex items-center gap-gutter-xs text-light-primary">
+<span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">1</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Jadwal Ruang</span>
+</li>
+<li class="flex items-center gap-gutter-xs text-light-primary">
+<span class="w-6 h-6 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">2</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Detail Kegiatan</span>
+</li>
+<li class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+<span class="w-6 h-6 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">3</span>
+<span class="font-label text-label-md" data-design-text-token="label-md">Konfirmasi</span>
+</li>
+</ol>
+<div>
+<h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ajukan Reservasi Ruang</h2>
+<p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Isi detail jadwal dan keperluan penggunaan ruangan Anda.</p>
+</div>
+</div>
+<!-- Inline Error Alert Example -->
+{% if error %}<div class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-error-container text-on-error-container border border-light-error/30" role="alert">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">error</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label text-label-lg" data-design-text-token="label-lg">{{ error.judul }}</span>
+<span class="text-body-sm" data-design-text-token="body-sm">{{ error.pesan }}</span>
+</div>
+</div>{% endif %}
+<!-- Form Fields -->
+<form action="{{ url_for('form_reservasi') }}" class="flex flex-col gap-gutter-md" method="post">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Ruang</span>
+<select class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none" id="sel-ruang" name="id_ruang">{% for r in ruang %}<option value="{{ r.id_ruang }}" data-kap="{{ r.kapasitas }}" {{ 'selected' if r.id_ruang == form.id_ruang }}>{{ r.nama_ruang }} ({{ r.gedung }} • Lt. {{ r.lantai }})</option>{% endfor %}</select>
+</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tanggal</span>
+<input class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none" min="{{ hari_ini }}" name="tanggal" required="" type="date" value="{{ form.tanggal }}"/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Sesi</span>
+<select class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-body-md text-light-on-surface focus:border-light-outline-variant focus:ring-2 focus:ring-error-container focus:outline-none" name="id_sesi">{% for x in sesi %}<option value="{{ x.id_sesi }}" {{ 'selected' if x.id_sesi == form.id_sesi }}>{{ x.nama_sesi }} ({{ x.jam_mulai|jam }}–{{ x.jam_selesai|jam }})</option>{% endfor %}</select>
+</label>
+</div>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Jumlah Peserta</span>
+<input class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none" id="inp-peserta" max="{{ kap_awal }}" min="1" name="jumlah_peserta" required="" type="number" value="{{ form.jumlah_peserta }}"/>
+<span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm" id="info-kap">Kapasitas maksimal ruang ini adalah {{ kap_awal }} orang.</span>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Keperluan</span>
+<textarea class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none" name="keperluan" placeholder="Jelaskan kegiatan atau mata kuliah yang akan dilaksanakan..." required="" rows="3">{{ form.keperluan }}</textarea>
+</label>
+<footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="{{ url_for('dashboard') }}">
+<span data-design-text-token="label-lg">Batal</span>
+</a>
+<button class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-90 transition-colors duration-state-change" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit">
+<span data-design-text-token="label-lg">Ajukan Reservasi</span>
+</button>
+</footer>
+</form>
+</div>
+</main>
+</div>
+</div>
+
+<script>
+var sel=document.getElementById('sel-ruang'),inp=document.getElementById('inp-peserta'),info=document.getElementById('info-kap');
+function updKap(){var o=sel.options[sel.selectedIndex];inp.max=o.dataset.kap;info.textContent='Kapasitas maksimal '+o.text.split(' (')[0]+' adalah '+o.dataset.kap+' orang.';}
+sel.addEventListener('change',updKap);updKap();
+</script></body></html>
